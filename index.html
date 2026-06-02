@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chanchal Nandeda — Makeup Artist & Educator</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --accent: #c084fc;
+      --accent-soft: #a855f7;
+      --accent-dim: rgba(192, 132, 252, 0.12);
+      --accent-glow: rgba(168, 85, 247, 0.25);
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #1a1a24;
+      --card: #13131c;
+      --border: rgba(192, 132, 252, 0.15);
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --text: #f0eaf8;
+      --text-muted: #8b7fa0;
+      --text-dim: #5a5070;
+      --nav-h: 72px;
+    }
+
+    [data-theme="light"] {
+      --bg: #faf8ff;
+      --bg2: #f2eeff;
+      --bg3: #ede8fb;
+      --card: #ffffff;
+      --border: rgba(139, 92, 246, 0.18);
+      --border-soft: rgba(0, 0, 0, 0.06);
+      --text: #1a1028;
+      --text-muted: #6b5c82;
+      --text-dim: #9d8fb5;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 5vw;
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(10, 10, 15, 0.7);
+      border-bottom: 1px solid var(--border-soft);
+      z-index: 1000;
+      transition: background 0.4s;
+    }
+
+    [data-theme="light"] nav {
+      background: rgba(250, 248, 255, 0.8);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-decoration: none;
+      flex: 1;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-left: 2.5rem;
+    }
+
+    .theme-btn {
+      width: 40px;
+      height: 22px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .theme-btn::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      top: 3px;
+      left: 3px;
+      transition: transform 0.3s;
+    }
+
+    [data-theme="light"] .theme-btn::after {
+      transform: translateX(18px);
+    }
+
+    .menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--text-muted);
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1.5rem 5vw;
+      z-index: 999;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: calc(var(--nav-h) + 4rem) 5vw 6rem;
+      gap: 4rem;
+      position: relative;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-orb-1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, transparent 70%);
+      top: 10%;
+      right: 0;
+    }
+
+    .hero-orb-2 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(192, 132, 252, 0.1) 0%, transparent 70%);
+      bottom: 15%;
+      left: 5%;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1.hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    h1.hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-title {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 420px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.85rem 2rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px var(--accent-glow);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.85rem 2rem;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      background: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-img-frame {
+      position: relative;
+      width: clamp(260px, 35vw, 440px);
+      aspect-ratio: 3/4;
+    }
+
+    .hero-img-frame::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 2px 80px 2px 80px;
+      background: linear-gradient(135deg, var(--accent) 0%, transparent 60%);
+      z-index: -1;
+    }
+
+    .hero-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 2px 78px 2px 78px;
+      display: block;
+      filter: grayscale(8%) contrast(1.05);
+    }
+
+    .hero-img-badge {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-img-badge-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .hero-img-badge-text {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-img-tag {
+      position: absolute;
+      top: 30px;
+      right: -15px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* SECTIONS */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 7rem 5vw;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .section-heading em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    /* ABOUT */
+    #about {
+      background: var(--bg2);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      margin-top: 3.5rem;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .about-info-item {
+      padding: 1.2rem;
+      background: var(--bg3);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+    }
+
+    .about-info-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .about-info-value {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .about-quote-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem;
+      position: relative;
+    }
+
+    .about-quote-card::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem;
+      font-weight: 300;
+      color: var(--accent);
+      opacity: 0.3;
+      position: absolute;
+      top: -1rem;
+      left: 1.5rem;
+      line-height: 1;
+    }
+
+    .about-quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* SPECIALTIES */
+    #specialties {
+      background: var(--bg);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      margin-top: 3.5rem;
+    }
+
+    .spec-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      transition: all 0.35s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spec-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-dim), transparent);
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+
+    .spec-card:hover {
+      border-color: var(--border);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .spec-card:hover::after {
+      opacity: 1;
+    }
+
+    .spec-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .spec-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .spec-name {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .spec-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .spec-book-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: all 0.25s;
+    }
+
+    .spec-card:hover .spec-book-tag {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* EXPERIENCE */
+    #experience {
+      background: var(--bg2);
+    }
+
+    .exp-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 3.5rem;
+    }
+
+    .exp-card-big {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .exp-card-big .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .exp-card-big .label {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .exp-card-big .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--border);
+      margin: 1.5rem auto;
+    }
+
+    .exp-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .exp-mini {
+      padding: 1.2rem;
+      background: var(--bg3);
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    .exp-mini .mn {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--accent);
+    }
+
+    .exp-mini .ml {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .exp-text p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .exp-timeline {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .exp-timeline-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding-left: 1rem;
+      border-left: 1px solid var(--border-soft);
+      position: relative;
+    }
+
+    .exp-timeline-item::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      left: -4.5px;
+      top: 6px;
+    }
+
+    .exp-timeline-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .exp-timeline-text strong {
+      color: var(--text);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* CONTACT */
+    #contact {
+      background: var(--bg);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 3.5rem;
+    }
+
+    .contact-intro p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.3rem;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.3s;
+      color: var(--text);
+    }
+
+    .contact-link:hover {
+      border-color: var(--border);
+      transform: translateX(6px);
+      background: var(--bg3);
+    }
+
+    .contact-link-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-link-info {
+      flex: 1;
+    }
+
+    .contact-link-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .contact-link-value {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-top: 1px;
+    }
+
+    .contact-link-arrow {
+      font-size: 1rem;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .contact-link:hover .contact-link-arrow {
+      opacity: 1;
+    }
+
+    .contact-form-area {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 2.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 0.85rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.25s;
+      resize: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-group select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b7fa0' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    .form-group select option {
+      background: var(--bg2);
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--accent);
+    }
+
+    .form-group textarea {
+      height: 110px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 0.95rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+    }
+
+    .form-submit:hover {
+      background: var(--accent-soft);
+      box-shadow: 0 8px 30px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .form-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border-soft);
+      padding: 3rem 5vw;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--text);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-logo span {
+      color: var(--accent);
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-social {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border-soft);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+
+    .footer-social:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── BOOKING MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(.25, .8, .25, 1);
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: none;
+    }
+
+    .modal-header {
+      padding: 2rem 2rem 1.2rem;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--text);
+    }
+
+    .modal-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      line-height: 1;
+      padding: 4px;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      color: var(--accent);
+    }
+
+    .modal-body {
+      padding: 1.8rem 2rem 2rem;
+    }
+
+    .modal-step {
+      display: none;
+    }
+
+    .modal-step.active {
+      display: block;
+    }
+
+    .step-indicator {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1.8rem;
+    }
+
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-soft);
+      transition: all 0.3s;
+    }
+
+    .step-dot.active {
+      background: var(--accent);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    .step-dot.done {
+      background: var(--accent);
+      opacity: 0.4;
+    }
+
+    .service-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-option {
+      padding: 1rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-align: left;
+      background: var(--bg2);
+    }
+
+    .service-option:hover {
+      border-color: var(--border);
+    }
+
+    .service-option.selected {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .service-option .svc-icon {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .service-option .svc-name {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .service-option .svc-price {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .modal-nav {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .modal-nav .btn-back {
+      flex: 1;
+      padding: 0.85rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      background: none;
+      color: var(--text-muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .modal-nav .btn-back:hover {
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .modal-nav .btn-next {
+      flex: 2;
+      padding: 0.85rem;
+      background: var(--accent);
+      border: none;
+      border-radius: 4px;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.04em;
+    }
+
+    .modal-nav .btn-next:hover {
+      background: var(--accent-soft);
+    }
+
+    .modal-nav .btn-next:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .date-time-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .success-state {
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    .success-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .success-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .success-msg {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .whatsapp-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 1.5rem;
+      padding: 0.85rem 1.8rem;
+      background: #25d366;
+      color: #fff;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .whatsapp-cta:hover {
+      background: #1da851;
+      transform: translateY(-2px);
+    }
+
+    /* SERVICES DRAWER */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .drawer {
+      position: fixed;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: min(480px, 100vw);
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      z-index: 1501;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(.25, .8, .25, 1);
+      overflow-y: auto;
+    }
+
+    .drawer-overlay.open .drawer {
+      transform: none;
+    }
+
+    .drawer-header {
+      padding: 2rem;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 2;
+    }
+
+    .drawer-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--text);
+    }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      transition: color 0.2s;
+    }
+
+    .drawer-close:hover {
+      color: var(--accent);
+    }
+
+    .drawer-body {
+      padding: 1.5rem 2rem 2rem;
+    }
+
+    .service-detail-card {
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+      transition: all 0.3s;
+    }
+
+    .service-detail-card:hover {
+      border-color: var(--border);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .service-detail-header {
+      padding: 1.3rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg2);
+      cursor: pointer;
+    }
+
+    .service-detail-icon {
+      font-size: 1.8rem;
+    }
+
+    .service-detail-info {
+      flex: 1;
+    }
+
+    .service-detail-name {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .service-detail-tagline {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .service-detail-chevron {
+      color: var(--text-dim);
+      font-size: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .service-detail-card.expanded .service-detail-chevron {
+      transform: rotate(180deg);
+    }
+
+    .service-detail-body {
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+
+    .service-detail-card.expanded .service-detail-body {
+      max-height: 400px;
+      padding: 1.2rem 1.5rem;
+    }
+
+    .service-detail-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .service-includes {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 1.2rem;
+    }
+
+    .service-includes li {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-includes li::before {
+      content: '✦';
+      color: var(--accent);
+      font-size: 0.6rem;
+    }
+
+    .service-book-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.65rem 1.3rem;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .service-book-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.88rem;
+      color: var(--text);
+      z-index: 3000;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.35s;
+      pointer-events: none;
+      max-width: 320px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .toast.show {
+      transform: none;
+      opacity: 1;
+    }
+
+    .toast-icon {
+      font-size: 1.2rem;
+    }
+
+    .toast-text {
+      flex: 1;
+    }
+
+    .toast-text strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 2px;
+      font-weight: 500;
+    }
+
+    /* SCROLL ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s cubic-bezier(.25, .8, .25, 1), transform 0.7s cubic-bezier(.25, .8, .25, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      #hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: calc(var(--nav-h) + 3rem);
+      }
+
+      .hero-desc {
+        margin: 0 auto 2.5rem;
+      }
+
+      .hero-cta {
+        justify-content: center;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .hero-image-wrap {
+        order: -1;
+      }
+
+      .hero-img-frame {
+        width: min(280px, 80vw);
+      }
+
+      .about-grid,
+      .exp-content,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .menu-btn {
+        display: flex;
+      }
+
+      .about-info {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-mini-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .service-picker {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .date-time-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .service-picker {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-box {
+        border-radius: 8px;
+      }
+
+      .drawer {
+        width: 100vw;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Book a Session</div>
+          <div class="modal-subtitle">With Chanchal Nandeda · Unhel, MP</div>
+        </div>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="step-indicator" id="stepIndicator">
+          <div class="step-dot active" id="dot0"></div>
+          <div class="step-dot" id="dot1"></div>
+          <div class="step-dot" id="dot2"></div>
+        </div>
+
+        <!-- Step 1: Choose Service -->
+        <div class="modal-step active" id="mstep0">
+          <div
+            style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-dim);margin-bottom:1rem;">
+            Step 1 — Choose a Service</div>
+          <div class="service-picker" id="servicePicker">
+            <div class="service-option" onclick="selectService(this,'Bridal Makeup')">
+              <div class="svc-icon">💍</div>
+              <div class="svc-name">Bridal Makeup</div>
+              <div class="svc-price">Full bridal glam</div>
+            </div>
+            <div class="service-option" onclick="selectService(this,'Editorial Makeup')">
+              <div class="svc-icon">📸</div>
+              <div class="svc-name">Editorial Makeup</div>
+              <div class="svc-price">Shoot-ready looks</div>
+            </div>
+            <div class="service-option" onclick="selectService(this,'SFX Makeup')">
+              <div class="svc-icon">🎭</div>
+              <div class="svc-name">SFX Makeup</div>
+              <div class="svc-price">Special effects art</div>
+            </div>
+            <div class="service-option" onclick="selectService(this,'HD Makeup')">
+              <div class="svc-icon">✨</div>
+              <div class="svc-name">HD Makeup</div>
+              <div class="svc-price">Camera-perfect finish</div>
+            </div>
+          </div>
+          <div class="modal-nav">
+            <button class="btn-next" id="step0Next" onclick="goStep(1)" disabled>Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Date & Details -->
+        <div class="modal-step" id="mstep1">
+          <div
+            style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-dim);margin-bottom:1rem;">
+            Step 2 — Your Details & Date</div>
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="b-name" placeholder="Your full name">
+          </div>
+          <div class="date-time-grid">
+            <div class="form-group">
+              <label>Phone / WhatsApp *</label>
+              <input type="tel" id="b-phone" placeholder="+91 XXXXX XXXXX">
+            </div>
+            <div class="form-group">
+              <label>Preferred Date *</label>
+              <input type="date" id="b-date">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Event / Occasion</label>
+            <input type="text" id="b-occasion" placeholder="e.g. Wedding, Photoshoot, Party...">
+          </div>
+          <div class="form-group">
+            <label>Any Special Requests?</label>
+            <textarea id="b-notes" placeholder="Skin type, reference looks, allergies..."></textarea>
+          </div>
+          <div class="modal-nav">
+            <button class="btn-back" onclick="goStep(0)">← Back</button>
+            <button class="btn-next" onclick="submitBooking()">Confirm Booking ✓</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Success -->
+        <div class="modal-step" id="mstep2">
+          <div class="success-state">
+            <div class="success-icon">🎉</div>
+            <div class="success-title">Booking Request Sent!</div>
+            <div class="success-msg">Thank you! Your booking request for <strong id="bookedService"
+                style="color:var(--accent);"></strong> has been received.<br><br>Chanchal will reach out within 24 hours
+              to confirm your appointment. You can also connect directly on WhatsApp for a faster reply.</div>
+            <a href="https://wa.me/917869131845" target="_blank" class="whatsapp-cta">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+              </svg>
+              Chat on WhatsApp
+            </a>
+            <div style="margin-top:1rem;">
+              <button onclick="closeModal()"
+                style="background:none;border:none;color:var(--text-muted);font-size:0.82rem;cursor:pointer;text-decoration:underline;font-family:'DM Sans',sans-serif;">Close
+                this window</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES DRAWER -->
+  <div class="drawer-overlay" id="servicesDrawer" onclick="handleDrawerClick(event)">
+    <div class="drawer">
+      <div class="drawer-header">
+        <div class="drawer-title">Our Services</div>
+        <button class="drawer-close" onclick="closeDrawer()" aria-label="Close">✕</button>
+      </div>
+      <div class="drawer-body">
+        <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.7;margin-bottom:1.5rem;">Each look is crafted
+          with care, precision, and passion. Click any service to learn more, then book your session.</p>
+
+        <div class="service-detail-card" id="svc-bridal">
+          <div class="service-detail-header" onclick="toggleService('svc-bridal')">
+            <div class="service-detail-icon">💍</div>
+            <div class="service-detail-info">
+              <div class="service-detail-name">Bridal Makeup</div>
+              <div class="service-detail-tagline">Timeless glam for your biggest day</div>
+            </div>
+            <div class="service-detail-chevron">▼</div>
+          </div>
+          <div class="service-detail-body">
+            <p class="service-detail-desc">A complete bridal transformation — from pre-wedding consultations to the
+              final look on your wedding day. I focus on long-lasting, photo-ready makeup that honours your natural
+              beauty.</p>
+            <ul class="service-includes">
+              <li>Pre-bridal skin consultation</li>
+              <li>Trial makeup session</li>
+              <li>Wedding day makeup & touch-ups</li>
+              <li>HD & airbrush finish options</li>
+              <li>Customised to your skin tone & style</li>
+            </ul>
+            <button class="service-book-btn" onclick="openBookingForService('Bridal Makeup')">Book Bridal Session
+              →</button>
+          </div>
+        </div>
+
+        <div class="service-detail-card" id="svc-editorial">
+          <div class="service-detail-header" onclick="toggleService('svc-editorial')">
+            <div class="service-detail-icon">📸</div>
+            <div class="service-detail-info">
+              <div class="service-detail-name">Editorial Makeup</div>
+              <div class="service-detail-tagline">Bold looks for the lens</div>
+            </div>
+            <div class="service-detail-chevron">▼</div>
+          </div>
+          <div class="service-detail-body">
+            <p class="service-detail-desc">Fashion-forward, conceptual makeup for photoshoots, magazines, and creative
+              projects. I collaborate with photographers and stylists to bring your vision to life with artistry.</p>
+            <ul class="service-includes">
+              <li>Concept & mood board consultation</li>
+              <li>On-set touch-ups throughout shoot</li>
+              <li>Multiple look changes as needed</li>
+              <li>Works with all skin types & tones</li>
+            </ul>
+            <button class="service-book-btn" onclick="openBookingForService('Editorial Makeup')">Book Editorial Session
+              →</button>
+          </div>
+        </div>
+
+        <div class="service-detail-card" id="svc-sfx">
+          <div class="service-detail-header" onclick="toggleService('svc-sfx')">
+            <div class="service-detail-icon">🎭</div>
+            <div class="service-detail-info">
+              <div class="service-detail-name">SFX Makeup</div>
+              <div class="service-detail-tagline">Special effects & theatrical art</div>
+            </div>
+            <div class="service-detail-chevron">▼</div>
+          </div>
+          <div class="service-detail-body">
+            <p class="service-detail-desc">From fantasy characters to theatrical transformations, SFX makeup pushes
+              boundaries. Perfect for stage, film, themed events, and Halloween looks.</p>
+            <ul class="service-includes">
+              <li>Character design & consultation</li>
+              <li>Prosthetics & 3D effects</li>
+              <li>Wound & injury simulation</li>
+              <li>Fantasy & creature makeup</li>
+            </ul>
+            <button class="service-book-btn" onclick="openBookingForService('SFX Makeup')">Book SFX Session →</button>
+          </div>
+        </div>
+
+        <div class="service-detail-card" id="svc-hd">
+          <div class="service-detail-header" onclick="toggleService('svc-hd')">
+            <div class="service-detail-icon">✨</div>
+            <div class="service-detail-info">
+              <div class="service-detail-name">HD Makeup</div>
+              <div class="service-detail-tagline">Camera-perfect, flawless finish</div>
+            </div>
+            <div class="service-detail-chevron">▼</div>
+          </div>
+          <div class="service-detail-body">
+            <p class="service-detail-desc">High-definition makeup that looks impeccable under any light, lens, or
+              camera. Ideal for TV, film, corporate events, and high-resolution photography.</p>
+            <ul class="service-includes">
+              <li>Flawless skin-prep & primer</li>
+              <li>HD-certified products only</li>
+              <li>Light-reflective finish</li>
+              <li>Long-lasting (12+ hours)</li>
+            </ul>
+            <button class="service-book-btn" onclick="openBookingForService('HD Makeup')">Book HD Makeup →</button>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border-soft);text-align:center;">
+          <p style="font-size:0.82rem;color:var(--text-dim);margin-bottom:1rem;">Not sure which service suits you?</p>
+          <a href="https://wa.me/907869131845?text=Hi%20Chanchal!%20I'd%20like%20to%20know%20more%20about%20your%20makeup%20services."
+            target="_blank" class="whatsapp-cta" style="display:inline-flex;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+            </svg>
+            Ask on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast">
+    <div class="toast-icon" id="toastIcon">✓</div>
+    <div class="toast-text"><strong id="toastTitle"></strong><span id="toastMsg"></span></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#hero" class="nav-logo">Chanchal <span>Nandeda</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#specialties">Specialties</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle dark/light mode"></button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#specialties" onclick="closeMobile()">Specialties</a>
+    <a href="#experience" onclick="closeMobile()">Experience</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-text">
+      <div class="hero-eyebrow">Makeup Artist & Educator</div>
+      <h1 class="hero-name">Chanchal<br><em>Nandeda</em></h1>
+      <p class="hero-title">Professional Makeup Artist & Makeup Educator</p>
+      <p class="hero-desc">I am a professional makeup artist and a makeup educator. I'm doing my work as a freelancer —
+        crafting beauty that tells your unique story.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="openModal()">Book a Session →</button>
+        <button class="btn-outline" onclick="openDrawer()">View Services</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">4+</div>
+          <div class="hero-stat-label">Years of Art</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">Happy Clients</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">∞</div>
+          <div class="hero-stat-label">Creative Looks</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-img-frame">
+        <img src="https://i.pinimg.com/736x/09/34/6c/09346c27c57e8d5a3acc816b8cdc0246.jpg"
+          alt="Chanchal Nandeda - Professional Makeup Artist"
+          onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22440%22 height=%22587%22%3E%3Crect fill=%22%231a1a24%22 width=%22100%25%22 height=%22100%25%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23c084fc%22 font-size=%2224%22 text-anchor=%22middle%22 dy=%22.3em%22%3ECN%3C/text%3E%3C/svg%3E'">
+        <div class="hero-img-badge">
+          <div class="hero-img-badge-num">500+</div>
+          <div class="hero-img-badge-text">Happy Clients</div>
+        </div>
+        <div class="hero-img-tag">✦ Available for Booking</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="section-label">About Me</div>
+      <h2 class="section-heading">The Artist <em>Behind the Brush</em></h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I am a professional makeup artist and makeup educator based in Unhel, Madhya Pradesh. With over 4 years of
+            experience, I have transformed the look of 500+ happy clients — from brides to models, always with passion
+            and precision.</p>
+          <p>As a freelancer, I bring a personalized touch to every look, blending artistry with technique to make every
+            client feel extraordinary. My work spans bridal transformations, editorial shoots, SFX creations, and
+            high-definition makeup.</p>
+          <div class="about-info">
+            <div class="about-info-item">
+              <div class="about-info-label">Location</div>
+              <div class="about-info-value">📍 Unhel, Madhya Pradesh</div>
+            </div>
+            <div class="about-info-item">
+              <div class="about-info-label">Experience</div>
+              <div class="about-info-value">4+ Years Freelance</div>
+            </div>
+            <div class="about-info-item">
+              <div class="about-info-label">Email</div>
+              <div class="about-info-value">parumakeover@gmail.com</div>
+            </div>
+            <div class="about-info-item">
+              <div class="about-info-label">Availability</div>
+              <div class="about-info-value">Open for Bookings</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual reveal reveal-delay-2">
+          <div class="about-quote-card">
+            <p class="about-quote-text">"Every face is a canvas. Every look is a story waiting to be told with colour,
+              light, and craft."</p>
+            <div
+              style="font-size:0.78rem;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-top:1.5rem;">
+              — Chanchal Nandeda</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALTIES -->
+  <section id="specialties">
+    <div class="section-inner">
+      <div class="section-label">Services</div>
+      <h2 class="section-heading">My <em>Specialties</em></h2>
+      <div class="spec-grid">
+        <div class="spec-card reveal" onclick="openDrawerToService('svc-bridal')">
+          <div class="spec-icon">💍</div>
+          <div class="spec-content">
+            <div class="spec-name">Bridal Makeup</div>
+            <div class="spec-desc">Timeless, radiant bridal looks crafted to make every bride feel like the most
+              beautiful version of herself on her special day.</div>
+            <div class="spec-book-tag">Learn More →</div>
+          </div>
+        </div>
+        <div class="spec-card reveal reveal-delay-1" onclick="openDrawerToService('svc-editorial')">
+          <div class="spec-icon">📸</div>
+          <div class="spec-content">
+            <div class="spec-name">Editorial Makeup</div>
+            <div class="spec-desc">Bold, conceptual looks designed for magazines, photoshoots, and fashion — where art
+              meets the lens.</div>
+            <div class="spec-book-tag">Learn More →</div>
+          </div>
+        </div>
+        <div class="spec-card reveal reveal-delay-2" onclick="openDrawerToService('svc-sfx')">
+          <div class="spec-icon">🎭</div>
+          <div class="spec-content">
+            <div class="spec-name">SFX Makeup</div>
+            <div class="spec-desc">Special effects artistry — from theatrical transformations to fantasy characters,
+              pushing the boundaries of imagination.</div>
+            <div class="spec-book-tag">Learn More →</div>
+          </div>
+        </div>
+        <div class="spec-card reveal reveal-delay-3" onclick="openDrawerToService('svc-hd')">
+          <div class="spec-icon">✨</div>
+          <div class="spec-content">
+            <div class="spec-name">HD Makeup</div>
+            <div class="spec-desc">Flawless, camera-ready high-definition makeup that looks impeccable under any light
+              and lens.</div>
+            <div class="spec-book-tag">Learn More →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-inner">
+      <div class="section-label">Experience</div>
+      <h2 class="section-heading">Years of <em>Artistry</em></h2>
+      <div class="exp-content">
+        <div class="reveal">
+          <div class="exp-card-big">
+            <div class="num">4+</div>
+            <div class="divider"></div>
+            <div class="label">Years of Professional Experience</div>
+          </div>
+          <div class="exp-mini-grid">
+            <div class="exp-mini">
+              <div class="mn">500+</div>
+              <div class="ml">Happy Clients</div>
+            </div>
+            <div class="exp-mini">
+              <div class="mn">100%</div>
+              <div class="ml">Satisfaction</div>
+            </div>
+          </div>
+        </div>
+        <div class="exp-text reveal reveal-delay-2">
+          <p>With 4+ years as a freelance makeup artist, I have had the privilege of working with brides, models, and
+            individuals from all walks of life — bringing their vision to life through artistry.</p>
+          <p>As a makeup educator, I also guide aspiring artists, sharing techniques, tips, and the passion that defines
+            great makeup artistry.</p>
+          <div class="exp-timeline">
+            <div class="exp-timeline-item">
+              <div class="exp-timeline-text"><strong>Bridal Specialist</strong>Transforming brides into their most
+                radiant selves — 500+ clients served with love.</div>
+            </div>
+            <div class="exp-timeline-item">
+              <div class="exp-timeline-text"><strong>Makeup Educator</strong>Teaching and mentoring the next generation
+                of makeup artists in Madhya Pradesh.</div>
+            </div>
+            <div class="exp-timeline-item">
+              <div class="exp-timeline-text"><strong>Freelance Artist</strong>Editorial, SFX, and HD makeup for
+                photoshoots, events, and personal occasions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-heading">Let's Create <em>Together</em></h2>
+      <div class="contact-grid">
+        <div class="contact-intro">
+          <p>Ready to book a session, collaborate on a project, or learn makeup artistry? Reach out — I'd love to create
+            something beautiful with you.</p>
+          <div class="contact-links">
+            <a href="mailto:parumakeover@gmail.com" class="contact-link reveal">
+              <div class="contact-link-icon">✉️</div>
+              <div class="contact-link-info">
+                <div class="contact-link-label">Email</div>
+                <div class="contact-link-value">parumakeover@gmail.com</div>
+              </div>
+              <div class="contact-link-arrow">→</div>
+            </a>
+            <a href="https://wa.me/907869131845" target="_blank" rel="noopener"
+              class="contact-link reveal reveal-delay-1">
+              <div class="contact-link-icon">📱</div>
+              <div class="contact-link-info">
+                <div class="contact-link-label">WhatsApp</div>
+                <div class="contact-link-value">Chat on WhatsApp</div>
+              </div>
+              <div class="contact-link-arrow">→</div>
+            </a>
+            <a href="https://www.instagram.com/parumakeoverunhel/" target="_blank" rel="noopener"
+              class="contact-link reveal reveal-delay-2">
+              <div class="contact-link-icon">📷</div>
+              <div class="contact-link-info">
+                <div class="contact-link-label">Instagram</div>
+                <div class="contact-link-value">@parumakeoverunhel</div>
+              </div>
+              <div class="contact-link-arrow">→</div>
+            </a>
+            <div class="contact-link reveal reveal-delay-3" style="cursor:default;">
+              <div class="contact-link-icon">📍</div>
+              <div class="contact-link-info">
+                <div class="contact-link-label">Location</div>
+                <div class="contact-link-value">Unhel, Madhya Pradesh, India</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-area reveal reveal-delay-2">
+          <div
+            style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:var(--text);margin-bottom:1.5rem;">
+            Send a Message</div>
+          <div class="form-group"><label>Your Name *</label><input type="text" id="c-name"
+              placeholder="Enter your full name"></div>
+          <div class="form-group"><label>Email Address *</label><input type="email" id="c-email"
+              placeholder="your@email.com"></div>
+          <div class="form-group">
+            <label>Service Interested In</label>
+            <select id="c-service">
+              <option value="" disabled selected>Select a service...</option>
+              <option>Bridal Makeup</option>
+              <option>Editorial Makeup</option>
+              <option>SFX Makeup</option>
+              <option>HD Makeup</option>
+              <option>Makeup Education / Training</option>
+              <option>Other / General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message *</label><textarea id="c-message"
+              placeholder="Tell me about your occasion, requirements, or any questions..."></textarea></div>
+          <button class="form-submit" id="contactSubmitBtn" onclick="handleContactSubmit()">Send Message →</button>
+          <p style="font-size:0.72rem;color:var(--text-dim);margin-top:0.8rem;text-align:center;">Your message will be
+            sent directly to Chanchal's email.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Chanchal <span>Nandeda</span></div>
+      <div class="footer-copy">© 2025 Chanchal Nandeda · Makeup Artist & Educator · Unhel, MP</div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/parumakeoverunhel/" target="_blank" class="footer-social"
+          aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a href="https://wa.me/907869131845" target="_blank" class="footer-social" aria-label="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+        </a>
+        <a href="mailto:parumakeover@gmail.com" class="footer-social" aria-label="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── THEME ──
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    });
+
+    // ── MOBILE MENU ──
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    function closeMobile() { mobileMenu.classList.remove('open'); }
+
+    // ── SCROLL REVEAL ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── STICKY NAV ──
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.boxShadow = window.scrollY > 20 ? '0 4px 30px rgba(0,0,0,0.3)' : 'none';
+    });
+
+    // ── HERO ENTRANCE ──
+    document.querySelectorAll('.hero-text > *').forEach((el, i) => {
+      el.style.cssText += `opacity:0;transform:translateY(20px);transition:opacity 0.7s ${i * 0.1 + 0.2}s ease,transform 0.7s ${i * 0.1 + 0.2}s ease`;
+      setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'none'; }, 50);
+    });
+    document.querySelectorAll('.hero-image-wrap > *').forEach(el => {
+      el.style.cssText += 'opacity:0;transform:translateY(24px);transition:opacity 0.8s 0.5s ease,transform 0.8s 0.5s ease';
+      setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'none'; }, 50);
+    });
+
+    // ── TOAST ──
+    function showToast(title, msg, icon = '✓') {
+      const t = document.getElementById('toast');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 4000);
+    }
+
+    // ── BOOKING MODAL ──
+    let selectedService = '';
+    let currentStep = 0;
+
+    function openModal() {
+      resetModal();
+      document.getElementById('bookingModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('bookingModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function resetModal() {
+      currentStep = 0;
+      selectedService = '';
+      document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+      document.getElementById('step0Next').disabled = true;
+      ['b-name', 'b-phone', 'b-date', 'b-occasion', 'b-notes'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      showStep(0);
+    }
+
+    function showStep(n) {
+      currentStep = n;
+      document.querySelectorAll('.modal-step').forEach((s, i) => s.classList.toggle('active', i === n));
+      document.querySelectorAll('.step-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === n);
+        d.classList.toggle('done', i < n);
+      });
+    }
+
+    function goStep(n) {
+      if (n === 1 && !selectedService) return;
+      showStep(n);
+    }
+
+    function selectService(el, name) {
+      document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedService = name;
+      document.getElementById('step0Next').disabled = false;
+    }
+
+    function openBookingForService(name) {
+      closeDrawer();
+      openModal();
+      setTimeout(() => {
+        const options = document.querySelectorAll('.service-option');
+        options.forEach(o => {
+          if (o.querySelector('.svc-name').textContent === name) {
+            selectService(o, name);
+          }
+        });
+      }, 100);
+    }
+
+    function submitBooking() {
+      const name = document.getElementById('b-name').value.trim();
+      const phone = document.getElementById('b-phone').value.trim();
+      const date = document.getElementById('b-date').value;
+      if (!name || !phone || !date) {
+        showToast('Missing Info', ' Please fill in Name, Phone & Date.', '⚠️');
+        return;
+      }
+      const occasion = document.getElementById('b-occasion').value.trim();
+      const notes = document.getElementById('b-notes').value.trim();
+      // Build WhatsApp message as delivery mechanism
+      const msg = encodeURIComponent(
+        `Hi Chanchal! I'd like to book a session.\n\n` +
+        `*Service:* ${selectedService}\n` +
+        `*Name:* ${name}\n` +
+        `*Date:* ${date}\n` +
+        `*Occasion:* ${occasion || 'Not specified'}\n` +
+        `*Notes:* ${notes || 'None'}\n\nPlease confirm my booking. Thank you!`
+      );
+      document.getElementById('bookedService').textContent = selectedService;
+      showStep(2);
+      // Open WhatsApp with pre-filled message after short delay
+      setTimeout(() => window.open(`https://wa.me/907869131845?text=${msg}`, '_blank'), 800);
+    }
+
+    document.getElementById('bookingModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('bookingModal')) closeModal();
+    });
+
+    // ── SERVICES DRAWER ──
+    function openDrawer() {
+      document.getElementById('servicesDrawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      document.getElementById('servicesDrawer').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function handleDrawerClick(e) {
+      if (e.target === document.getElementById('servicesDrawer')) closeDrawer();
+    }
+
+    function openDrawerToService(id) {
+      openDrawer();
+      setTimeout(() => {
+        const card = document.getElementById(id);
+        if (card) {
+          if (!card.classList.contains('expanded')) toggleService(id);
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 350);
+    }
+
+    function toggleService(id) {
+      const card = document.getElementById(id);
+      const wasExpanded = card.classList.contains('expanded');
+      document.querySelectorAll('.service-detail-card').forEach(c => c.classList.remove('expanded'));
+      if (!wasExpanded) card.classList.add('expanded');
+    }
+
+    // ── CONTACT FORM ──
+    function handleContactSubmit() {
+      const name = document.getElementById('c-name').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const message = document.getElementById('c-message').value.trim();
+      const service = document.getElementById('c-service').value;
+
+      if (!name || !email || !message) {
+        showToast('Missing Fields', ' Please fill in Name, Email & Message.', '⚠️');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Invalid Email', ' Please enter a valid email address.', '⚠️');
+        return;
+      }
+
+      const btn = document.getElementById('contactSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      // Build mailto link with all details
+      const subject = encodeURIComponent(`New Enquiry from ${name}${service ? ' — ' + service : ''}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nService: ${service || 'Not specified'}\n\nMessage:\n${message}`
+      );
+
+      // Open mailto — works universally without a backend
+      window.location.href = `mailto:parumakeover@gmail.com?subject=${subject}&body=${body}`;
+
+      setTimeout(() => {
+        btn.textContent = '✓ Message Sent!';
+        btn.style.background = '#7c3aed';
+        showToast('Message Ready!', ' Your email client will open to send the message.', '✉️');
+
+        // Also offer WhatsApp as backup
+        setTimeout(() => {
+          const waMsg = encodeURIComponent(`Hi Chanchal! I'm ${name}.\n\nService: ${service || 'General Enquiry'}\n\n${message}\n\nMy email: ${email}`);
+          if (confirm('Would you also like to send this via WhatsApp for a faster response?')) {
+            window.open(`https://wa.me/917869131845?text=${waMsg}`, '_blank');
+          }
+        }, 500);
+
+        setTimeout(() => {
+          btn.textContent = 'Send Message →';
+          btn.style.background = '';
+          btn.disabled = false;
+          ['c-name', 'c-email', 'c-message'].forEach(id => document.getElementById(id).value = '');
+          document.getElementById('c-service').selectedIndex = 0;
+        }, 4000);
+      }, 1200);
+    }
+  </script>
+</body>
+
+</html>
